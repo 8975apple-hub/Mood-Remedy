@@ -26,7 +26,7 @@
                 <section>
                     <h2>지금은 무엇을 하는 중인가?</h2>
                     <select id="activity">
-                        <option value="공부"> 📖 공부하는 중</option>
+                        <option value="공부" selected> 📖 공부하는 중</option>
                         <option value="일"> 💻 일하는 중</option>
                         <option value="이동"> 🚃 이동하는 중</option>
                         <option value="산책"> 🚶‍♂️ 산책하는 중</option>
@@ -45,11 +45,17 @@
                     <h2>나의 선택</h2>
                     <div class="summation-box">
 
-                        <p>현재 활동 : <span id="summation-activity">공부하는 중</span></p>
+                        <p>현재 활동 : <span id="summation-activity"> 📖 공부하는 중</span></p>
                         <p>현재 기분 : <span id="summation-mood">선택 전</span></p>
                         <p>선택 나라 : <span id="summation-country">선택 전</span></p>
                         <p>선택 장르 : <span id="summation-genre">선택 전</span></p>
                     </div>
+
+                    <!--======================= 헤드셋 이미지 =======================-->
+                    <div class="headphone-image">
+                        <img src="headphone.png" alt="헤드셋 이미지">
+                    </div>
+
                 </section>
 
             </div>
@@ -162,10 +168,25 @@
 
                 <!--======================= 최종 결과 부분 =======================-->
                 <section class="result" id="result">
+
                     <h2>추천 음악 결과</h2>
+
                     <div class="result-box">
+
+                        <!--======================= 음악 이미지 =======================-->
+                        <div class="music-image">
+                            <img src="music.png" alt="음악 이미지">
+                        </div>
+
                         <p>상태와 기분을 선택하고 추천 버튼을 눌러보세요!</p>
+
+                        <!-- ======================= 이퀄라이저 이미지 ======================= -->
+                        <div class="equalizer-image">
+                            <img src="equalizer.png" alt="이퀄라이저 이미지">
+                        </div>
+
                     </div>
+
                 </section>
 
             </div>
@@ -173,5 +194,60 @@
         </main>
 
     </div>
+
+
+    <script>
+    window.onload = function() {
+
+        // <!--======================= 활동 선택 시 요약 갱신 =======================-->
+        let activity = document.getElementById('activity');
+        let summationActivity = document.getElementById('summation-activity');
+
+        activity.addEventListener('change', function() {
+            summationActivity.textContent =
+                activity.options[activity.selectedIndex].text.trim();
+        });
+
+
+        // ======================= 기분 선택 시 요약 갱신 =======================
+        let moodButtons = document.querySelectorAll('.moods button');
+        let summationMood = document.getElementById('summation-mood');
+
+        for (let i = 0; i < moodButtons.length; i++) {
+            let button = moodButtons[i];
+
+            button.addEventListener('click', function() {
+                summationMood.textContent = button.textContent.trim();
+            });
+        }
+
+
+        // ======================= 나라 선택 시 요약 갱신 =======================
+        let countryButtons = document.querySelectorAll('.country button');
+        let summationCountry = document.getElementById('summation-country');
+
+        for (let i = 0; i < countryButtons.length; i++) {
+            let button = countryButtons[i];
+
+            button.addEventListener('click', function() {
+                summationCountry.textContent = button.textContent.trim();
+            });
+        }
+
+
+        // ======================= 장르 선택 시 요약 갱신 =======================
+        let genreButtons = document.querySelectorAll('.genre button');
+        let summationGenre = document.getElementById('summation-genre');
+
+        for (let i = 0; i < genreButtons.length; i++) {
+            let button = genreButtons[i];
+
+            button.addEventListener('click', function() {
+                summationGenre.textContent = button.textContent.trim();
+            });
+        }
+
+    };
+</script>
 </body>
 </html>
