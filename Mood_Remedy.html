@@ -10,7 +10,6 @@
 <body>
     <div class="container">
 
-
         <!--======================= 메인 제목 부분 =======================-->
         <header>
             <h1>🎧Mood Remedy</h1>
@@ -20,6 +19,7 @@
 
         <!--======================= 현재 상태를 선택하는 부분 =======================-->
         <main>
+
             <!--======================= 왼쪽 영역 =======================-->
             <div class="left-panel">
 
@@ -41,10 +41,8 @@
 
                 <!--======================= 요약 부분 =======================-->
                 <section class="summation">
-
                     <h2>나의 선택</h2>
                     <div class="summation-box">
-
                         <p>현재 활동 : <span id="summation-activity"> 📖 공부하는 중</span></p>
                         <p>현재 기분 : <span id="summation-mood">선택 전</span></p>
                         <p>선택 나라 : <span id="summation-country">선택 전</span></p>
@@ -55,14 +53,12 @@
                     <div class="headphone-image">
                         <img src="headphone.png" alt="헤드셋 이미지">
                     </div>
-
                 </section>
-
             </div>
 
-    
             <!--======================= 중앙 영역 =======================-->
             <div class="center-panel">
+
                 <!--======================= 기분 선택 부분 =======================-->
                 <section>
                     <h2>지금 기분은 어떤가요?</h2>
@@ -76,23 +72,18 @@
                     </div>
                 </section>
 
-
-                <!-- ======================= 기분 선택 시 색상 변경 ======================= -->
+                <!--======================= 기분 선택 시 색상 변경 =======================-->
                 <script>
                     let moodsbuttons = document.querySelectorAll('.moods button');
-
                     moodsbuttons.forEach(function(button) {
                         button.onclick = function() {
-
                             moodsbuttons.forEach(function(b) {
                                 b.classList.remove('selected');
                             });
-
                             button.classList.add('selected');
                         };
                     });
                 </script>
-
 
                 <!--======================= 나라 선택 부분 =======================-->
                 <section>
@@ -105,24 +96,18 @@
                     </div>
                 </section>
 
-
                 <!--======================= 나라 선택 시 색상 변경 =======================-->
-
                 <script>
                     let countrybuttons = document.querySelectorAll('.country button');
-
                     countrybuttons.forEach(function(button) {
                         button.onclick = function() {
-
                             countrybuttons.forEach(function(b) {
                                 b.classList.remove('selected');
                             });
-
                             button.classList.add('selected');
                         };
                     });
                 </script>
-
 
                 <!--======================= 장르 선택 부분 =======================-->
                 <section>
@@ -137,25 +122,19 @@
                     </div>
                 </section>
 
-
                 <!--======================= 장르 선택 시 색상 변경 =======================-->
                 <script>
                     let genrebuttons = document.querySelectorAll('.genre button');
-
                     genrebuttons.forEach(function(button) {
                         button.onclick = function() {
-
                             genrebuttons.forEach(function(b) {
                                 b.classList.remove('selected');
                             });
-
                             button.classList.add('selected');
                         };
                     });
                 </script>
-
             </div>
-
 
             <!--======================= 오른쪽 영역 =======================-->
             <div class="right-panel">
@@ -165,89 +144,267 @@
                     ✨ 나에게 맞는 음악 추천받기
                 </button>
 
-
                 <!--======================= 최종 결과 부분 =======================-->
                 <section class="result" id="result">
-
                     <h2>추천 음악 결과</h2>
-
                     <div class="result-box">
 
-                        <!--======================= 음악 이미지 =======================-->
-                        <div class="music-image">
-                            <img src="music.png" alt="음악 이미지">
+                        <!--======================= 추천 결과 표시 영역 =======================-->
+                        <div id="result-content">
+
+                            <!--======================= 처음 화면 =======================-->
+                            <div class="result-placeholder">
+                                <div class="music-image">
+                                    <img src="music.png" alt="음악 이미지">
+                                </div>
+                                <p>상태와 기분을 선택하고 추천 버튼을 눌러보세요!</p>
+                                <div class="equalizer-image">
+                                    <img src="equalizer.png" alt="이퀄라이저 이미지">
+                                </div>
+                            </div>
                         </div>
 
-                        <p>상태와 기분을 선택하고 추천 버튼을 눌러보세요!</p>
-
-                        <!-- ======================= 이퀄라이저 이미지 ======================= -->
-                        <div class="equalizer-image">
-                            <img src="equalizer.png" alt="이퀄라이저 이미지">
-                        </div>
-
+                        <!--======================= 다른 음악 추천 버튼 =======================-->
+                        <button id="retry-recommend" class="retry-recommend" hidden>
+                            🔄 다른 음악 추천받기
+                        </button>
                     </div>
-
                 </section>
-
             </div>
-
         </main>
-
     </div>
 
-
+    <!--======================= 선택 정보 요약 갱신 =======================-->
     <script>
-    window.onload = function() {
+        window.onload = function() {
 
-        // <!--======================= 활동 선택 시 요약 갱신 =======================-->
-        let activity = document.getElementById('activity');
-        let summationActivity = document.getElementById('summation-activity');
+            //======================= 활동 선택 시 요약 갱신 =======================
+            let activity = document.getElementById('activity');
+            let summationActivity = document.getElementById('summation-activity');
+            activity.addEventListener('change', function() {
+                summationActivity.textContent =
+                    activity.options[activity.selectedIndex].text.trim();
+            });
 
-        activity.addEventListener('change', function() {
-            summationActivity.textContent =
-                activity.options[activity.selectedIndex].text.trim();
+            //======================= 기분 선택 시 요약 갱신 =======================
+            let moodButtons = document.querySelectorAll('.moods button');
+            let summationMood = document.getElementById('summation-mood');
+            for (let i = 0; i < moodButtons.length; i++) {
+                let button = moodButtons[i];
+                button.addEventListener('click', function() {
+                    summationMood.textContent = button.textContent.trim();
+                });
+            }
+
+            //======================= 나라 선택 시 요약 갱신 =======================
+            let countryButtons = document.querySelectorAll('.country button');
+            let summationCountry = document.getElementById('summation-country');
+            for (let i = 0; i < countryButtons.length; i++) {
+                let button = countryButtons[i];
+                button.addEventListener('click', function() {
+                    summationCountry.textContent = button.textContent.trim();
+                });
+            }
+
+            //======================= 장르 선택 시 요약 갱신 =======================
+            let genreButtons = document.querySelectorAll('.genre button');
+            let summationGenre = document.getElementById('summation-genre');
+            for (let i = 0; i < genreButtons.length; i++) {
+                let button = genreButtons[i];
+                button.addEventListener('click', function() {
+                    summationGenre.textContent = button.textContent.trim();
+                });
+            }
+        };
+    </script>
+
+    <!--======================= AI 음악 추천 기능 =======================-->
+    <script>
+
+        // 이전에 추천받은 음악 저장
+        let excludedSongs = [];
+
+        //======================= 음악 추천 실행 =======================
+        async function recommendMusic() {
+
+            //======================= 사용자가 선택한 정보 가져오기 =======================
+            let activity = document.getElementById('activity').value;
+            let mood = document.querySelector('.moods button.selected');
+            let country = document.querySelector('.country button.selected');
+            let genre = document.querySelector('.genre button.selected');
+
+            //======================= 추천 버튼 설정 =======================
+            let recommendButton = document.getElementById('recommend');
+            let retryButton = document.getElementById('retry-recommend');
+            let resultContent = document.getElementById('result-content');
+
+            //======================= 선택 항목 확인 =======================
+            if (!mood || !country || !genre) {
+                alert("기분, 나라, 장르를 모두 선택해주세요.");
+                retryButton.textContent = "🔄 다른 음악 추천받기";
+                return;
+            }
+
+            //======================= 추천 버튼 비활성화 =======================
+            recommendButton.disabled = true;
+            retryButton.disabled = true;
+            recommendButton.textContent = "음악을 추천하고 있습니다...";
+
+            try {
+
+                //======================= 서버에 선택 정보 보내기 =======================
+                let response = await fetch('/recommend', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        activity: activity,
+                        mood: mood.value,
+                        country: country.value,
+                        genre: genre.value,
+                        excludedSongs: excludedSongs
+                    })
+                });
+
+                //======================= AI 추천 결과 가져오기 =======================
+                let data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error);
+                }
+
+                //======================= 추천곡 확인 =======================
+                if (!data.songs || data.songs.length === 0) {
+                    throw new Error("추천 음악을 가져오지 못했습니다.");
+                }
+
+                //======================= 이전 추천곡에 추가 =======================
+                for (let i = 0; i < data.songs.length; i++) {
+                    let song = data.songs[i];
+                    let alreadySaved = false;
+
+                    for (let j = 0; j < excludedSongs.length; j++) {
+                        if (
+                            excludedSongs[j].title === song.title &&
+                            excludedSongs[j].artist === song.artist
+                        ) {
+                            alreadySaved = true;
+                            break;
+                        }
+                    }
+
+                    if (!alreadySaved) {
+                        excludedSongs.push({
+                            title: song.title,
+                            artist: song.artist
+                        });
+                    }
+                }
+
+                //======================= 기존 추천 결과 지우기 =======================
+                resultContent.innerHTML = "";
+
+                //======================= 추천 안내 문구 만들기 =======================
+                let introduction = document.createElement('div');
+                introduction.className = "recommend-intro";
+
+                let introductionTitle = document.createElement('h3');
+                introductionTitle.textContent = "🎧 지금 당신에게 추천하는 음악이에요!";
+
+                introduction.appendChild(introductionTitle);
+                resultContent.appendChild(introduction);
+
+                //======================= 추천 음악 목록 만들기 =======================
+                for (let i = 0; i < data.songs.length; i++) {
+
+                    let song = data.songs[i];
+
+                    //======================= 음악 카드 만들기 =======================
+                    let songCard = document.createElement('div');
+                    songCard.className = "song-card";
+
+                    //======================= 앨범 이미지 =======================
+                    let albumImage = document.createElement('img');
+                    albumImage.className = "song-image";
+                    albumImage.alt = "앨범 이미지";
+                    albumImage.onerror = function() {
+                        albumImage.onerror = null;
+                        albumImage.src = "music.png";
+                    };
+                    albumImage.src = song.artworkUrl || "music.png";
+
+                    //======================= 음악 정보 영역 =======================
+                    let songInfo = document.createElement('div');
+                    songInfo.className = "song-info";
+
+                    // 노래 제목
+                    let songTitle = document.createElement('h3');
+                    songTitle.className = "song-title";
+                    songTitle.textContent = song.title;
+
+                    // 가수 이름
+                    let artist = document.createElement('p');
+                    artist.className = "song-artist";
+                    artist.textContent = song.artist;
+
+                    //======================= 유튜브 검색 연결 =======================
+                    let songBottom = document.createElement('div');
+                    songBottom.className = "song-bottom";
+
+                    let youtubeButton = document.createElement('a');
+                    youtubeButton.className = "youtube-button";
+                    youtubeButton.href =
+                        "https://www.youtube.com/results?search_query=" +
+                        encodeURIComponent(song.title + " " + song.artist);
+                    youtubeButton.target = "_blank";
+                    youtubeButton.rel = "noopener noreferrer";
+                    youtubeButton.textContent = "▶";
+                    youtubeButton.title = "유튜브에서 음악 검색";
+
+                    //======================= 음악 카드 합치기 =======================
+                    songInfo.appendChild(songTitle);
+                    songInfo.appendChild(artist);
+                    songBottom.appendChild(youtubeButton);
+
+                    songCard.appendChild(albumImage);
+                    songCard.appendChild(songInfo);
+                    songCard.appendChild(songBottom);
+
+                    resultContent.appendChild(songCard);
+                }
+
+                //======================= 다른 음악 추천 버튼 표시 =======================
+                retryButton.hidden = false;
+
+            } catch (error) {
+
+                //======================= 오류 확인하기 =======================
+                console.log(error);
+                alert(error.message || "음악 추천에 실패했습니다.");
+
+            } finally {
+
+                //======================= 추천 버튼 원래대로 변경 =======================
+                recommendButton.disabled = false;
+                retryButton.disabled = false;
+                recommendButton.textContent = "✨ 나에게 맞는 음악 추천받기";
+                retryButton.textContent = "🔄 다른 음악 추천받기";
+
+            }
+        }
+
+        //======================= 처음 음악 추천 버튼 =======================
+        document.getElementById('recommend').addEventListener('click', function() {
+            recommendMusic();
         });
 
+        //======================= 다른 음악 추천 버튼 =======================
+        document.getElementById('retry-recommend').addEventListener('click', function() {
+            let retryButton = document.getElementById('retry-recommend');
+            retryButton.textContent = "다른 음악을 찾는 중...";
+            recommendMusic();
+        });
 
-        // ======================= 기분 선택 시 요약 갱신 =======================
-        let moodButtons = document.querySelectorAll('.moods button');
-        let summationMood = document.getElementById('summation-mood');
-
-        for (let i = 0; i < moodButtons.length; i++) {
-            let button = moodButtons[i];
-
-            button.addEventListener('click', function() {
-                summationMood.textContent = button.textContent.trim();
-            });
-        }
-
-
-        // ======================= 나라 선택 시 요약 갱신 =======================
-        let countryButtons = document.querySelectorAll('.country button');
-        let summationCountry = document.getElementById('summation-country');
-
-        for (let i = 0; i < countryButtons.length; i++) {
-            let button = countryButtons[i];
-
-            button.addEventListener('click', function() {
-                summationCountry.textContent = button.textContent.trim();
-            });
-        }
-
-
-        // ======================= 장르 선택 시 요약 갱신 =======================
-        let genreButtons = document.querySelectorAll('.genre button');
-        let summationGenre = document.getElementById('summation-genre');
-
-        for (let i = 0; i < genreButtons.length; i++) {
-            let button = genreButtons[i];
-
-            button.addEventListener('click', function() {
-                summationGenre.textContent = button.textContent.trim();
-            });
-        }
-
-    };
-</script>
+    </script>
 </body>
 </html>

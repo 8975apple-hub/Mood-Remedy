@@ -15,7 +15,6 @@ body {
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-
     color: rgb(40, 25, 75);
     padding: 30px 15px;
 }
@@ -41,7 +40,7 @@ header h1 {
 }
 
 header p {
-    font-size: 16px;
+    font-size: 15px;
     color: rgb(55, 40, 90);
     margin: 5px 0;
 }
@@ -50,10 +49,8 @@ header p {
 /*======================= 전체 콘텐츠 설정 =======================*/
 main {
     overflow: hidden;
-
     width: 100%;
     min-height: 700px;
-
     background-color: rgb(255, 255, 255);
     padding: 25px;
     border-radius: 30px;
@@ -76,7 +73,6 @@ main h2 {
     float: left;
     width: 27%;
     margin-right: 1.5%;
-
     min-height: 650px;
     padding: 0;
 }
@@ -105,10 +101,8 @@ main h2 {
     font-size: 15px;
     width: 100%;
     padding: 15px;
-
     background-color: rgb(255, 255, 255);
     color: rgb(40, 25, 75);
-
     border: none;
     border-radius: 20px;
 }
@@ -150,10 +144,8 @@ main h2 {
     float: left;
     width: 43%;
     margin-right: 1.5%;
-
     min-height: 650px;
     padding: 25px 20px 20px;
-
     background-color: rgb(240, 230, 250);
     border-radius: 20px;
 }
@@ -173,13 +165,10 @@ main h2 {
     width: 32%;
     margin-right: 2%;
     margin-bottom: 15px;
-
     font-size: 15px;
     padding: 15px 5px;
-
     background-color: rgb(255, 255, 255);
     color: rgb(40, 25, 75);
-
     border: none;
     border-radius: 30px;
 }
@@ -193,7 +182,8 @@ main h2 {
 }
 
 .moods button.selected {
-    background-color: rgb(215, 190, 245);
+    background-color: rgb(125, 80, 200);
+    color: rgb(255, 255, 255);
 }
 
 
@@ -207,13 +197,10 @@ main h2 {
     width: 49%;
     margin-right: 2%;
     margin-bottom: 15px;
-
     font-size: 15px;
     padding: 15px 5px;
-
     background-color: rgb(255, 255, 255);
     color: rgb(40, 25, 75);
-
     border: none;
     border-radius: 30px;
 }
@@ -227,7 +214,8 @@ main h2 {
 }
 
 .country button.selected {
-    background-color: rgb(215, 190, 245);
+    background-color: rgb(125, 80, 200);
+    color: rgb(255, 255, 255);
 }
 
 
@@ -241,13 +229,10 @@ main h2 {
     width: 32%;
     margin-right: 2%;
     margin-bottom: 15px;
-
     font-size: 15px;
     padding: 15px 5px;
-
     background-color: rgb(255, 255, 255);
     color: rgb(40, 25, 75);
-
     border: none;
     border-radius: 30px;
 }
@@ -261,7 +246,8 @@ main h2 {
 }
 
 .genre button.selected {
-    background-color: rgb(215, 190, 245);
+    background-color: rgb(125, 80, 200);
+    color: rgb(255, 255, 255);
 }
 
 
@@ -269,10 +255,8 @@ main h2 {
 .right-panel {
     float: right;
     width: 27%;
-
     min-height: 650px;
-    padding: 25px 20px 20px;
-
+    padding: 20px;
     background-color: rgb(240, 230, 250);
     border-radius: 20px;
 }
@@ -282,13 +266,10 @@ main h2 {
 .recommend {
     font-size: 20px;
     font-weight: bold;
-
     width: 100%;
     padding: 20px 10px;
-
     background-color: rgb(125, 80, 200);
     color: rgb(255, 255, 255);
-
     border: none;
     border-radius: 35px;
 }
@@ -305,20 +286,17 @@ main h2 {
 /*======================= 추천 결과 제목 설정 =======================*/
 .right-panel h2 {
     font-size: 25px;
-    margin-top: 35px;
-    margin-bottom: 20px;
+    margin-top: 30px;
+    margin-bottom: 15px;
 }
 
 
 /*======================= 추천 결과 상자 설정 =======================*/
 .result-box {
     min-height: 420px;
-
     background-color: rgb(255, 255, 255);
-    padding: 25px 20px;
-
+    padding: 15px;
     border-radius: 25px;
-
     color: rgb(55, 40, 90);
     text-align: center;
 }
@@ -355,4 +333,122 @@ main h2 {
 .equalizer-image img {
     width: 80%;
     height: auto;
+}
+
+
+/*======================= 추천 안내 문구 설정 =======================*/
+.recommend-intro {
+    background-color: rgb(240, 230, 250);
+    padding: 10px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.recommend-intro h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+    color: rgb(105, 65, 175);
+}
+
+.recommend-intro p {
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 0;
+    color: rgb(55, 40, 90);
+}
+
+
+/*======================= 음악 카드 설정 =======================*/
+.song-card {
+    overflow: hidden;
+    min-height: 80px;
+    background-color: rgb(248, 243, 255);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+
+/*======================= 앨범 이미지 설정 =======================*/
+.song-image {
+    float: left;
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+
+/*======================= 음악 정보 영역 =======================*/
+.song-info {
+    float: left;
+    width: 60%;
+    text-align: left;
+    margin-top: 10px;
+}
+
+
+/*======================= 노래 제목 설정 =======================*/
+.song-title {
+    font-size: 15px;
+    color: rgb(40, 25, 75);
+    margin-bottom: 5px;
+}
+
+
+/*======================= 가수 이름 설정 =======================*/
+.song-info p {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 0;
+    color: rgb(55, 40, 90);
+}
+
+
+/*======================= 유튜브 버튼 설정 =======================*/
+.song-bottom {
+    float: right;
+    width: 30px;
+    height: 30px;
+    margin-top: 15px;
+}
+
+.youtube-button {
+    display: block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    padding: 0;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: rgb(125, 80, 200);
+    color: rgb(255, 255, 255);
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+}
+
+
+/*======================= 다른 음악 추천 버튼 설정 =======================*/
+.retry-recommend {
+    width: 75%;
+    padding: 10px;
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: rgb(248, 243, 255);
+    color: rgb(105, 65, 175);
+    border: 1px solid rgb(125, 80, 200);
+    border-radius: 25px;
+}
+
+.retry-recommend:hover {
+    background-color: rgb(240, 230, 250);
+}
+
+.retry-recommend:active {
+    background-color: rgb(215, 190, 245);
 }
